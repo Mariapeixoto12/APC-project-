@@ -1,0 +1,4 @@
+dataset,rows,features,classes,natural_missing_values
+Car Evaluation,1728,6,"0, 1, 2, 3",0
+Wine Quality,6497,11,"3, 4, 5, 6, 7, 8, 9",0
+Mammographic Mass,961,5,"0, 1",162
