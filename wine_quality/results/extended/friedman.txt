@@ -1,0 +1,14 @@
+winequality-red    Linear regression  blocks= 90 p=3.3e-10  ranks: MICE trees 2.25, MICE linear 2.78, kNN 2.84, median 3.37, mean 3.76
+winequality-red    MLP                blocks= 90 p=0.0036  ranks: MICE linear 2.60, MICE trees 2.71, mean 3.15, kNN 3.26, median 3.28
+winequality-red    Ordinal LR         blocks= 90 p=3.4e-08  ranks: MICE trees 2.47, MICE linear 2.69, kNN 2.73, median 3.47, mean 3.64
+winequality-red    RF                 blocks= 90 p=0.011  ranks: MICE trees 2.48, MICE linear 3.06, mean 3.08, median 3.16, kNN 3.23
+winequality-red    RF regression      blocks= 90 p=0.047  ranks: MICE trees 2.64, MICE linear 2.86, mean 3.08, kNN 3.12, median 3.31
+winequality-red    SVM                blocks= 90 p=2e-05  ranks: MICE trees 2.56, MICE linear 2.57, kNN 3.04, median 3.40, mean 3.42
+winequality-white  Linear regression  blocks= 90 p=1.7e-30  ranks: MICE trees 1.80, kNN 2.44, MICE linear 2.70, mean 4.02, median 4.03
+winequality-white  MLP                blocks= 90 p=2.2e-16  ranks: MICE trees 2.08, MICE linear 2.58, kNN 2.86, mean 3.59, median 3.89
+winequality-white  Ordinal LR         blocks= 90 p=5.1e-22  ranks: MICE trees 2.02, kNN 2.51, MICE linear 2.70, mean 3.86, median 3.92
+winequality-white  RF                 blocks= 90 p=0.027  ranks: MICE trees 2.77, MICE linear 2.81, kNN 2.97, mean 3.00, median 3.46
+winequality-white  RF regression      blocks= 90 p=0.00025  ranks: MICE trees 2.56, MICE linear 2.71, kNN 3.00, mean 3.23, median 3.51
+winequality-white  SVM                blocks= 90 p=7.9e-18  ranks: MICE trees 2.11, kNN 2.54, MICE linear 2.78, median 3.63, mean 3.94
+winequality-red    NRMSE              blocks= 90 p=6.2e-66  ranks: MICE trees 1.12, MICE linear 2.41, kNN 2.51, mean 4.21, median 4.74
+winequality-white  NRMSE              blocks= 90 p=1.3e-64  ranks: MICE trees 1.08, MICE linear 2.18, kNN 2.99, mean 4.00, median 4.76

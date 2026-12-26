@@ -1,0 +1,83 @@
+===== Red wine =====
+{"rows": 1599, "features": 11, "missing_cells": 0, "duplicate_rows": 240, "duplicate_pct": 15.0, "rows_after_dedup": 1359, "feature_vectors_with_conflicting_labels": 0}
+classes: {3: 10, 4: 53, 5: 681, 6: 638, 7: 199, 8: 18}  | imbalance max/min = 68.1 | two largest classes = 82.5%
+feature stats:
+                        mean     std    min  median      max   skew  n_unique  zeros_pct  outliers_1.5iqr_pct  outliers_3iqr_pct
+fixed acidity          8.320   1.741  4.600   7.900   15.900  0.983        96      0.000                3.064              0.313
+volatile acidity       0.528   0.179  0.120   0.520    1.580  0.672       143      0.000                1.188              0.063
+citric acid            0.271   0.195  0.000   0.260    1.000  0.318        80      8.255                0.063              0.000
+residual sugar         2.539   1.410  0.900   2.200   15.500  4.541        91      0.000                9.694              5.503
+chlorides              0.087   0.047  0.012   0.079    0.611  5.680       153      0.000                7.004              4.190
+free sulfur dioxide   15.875  10.460  1.000  14.000   72.000  1.251        60      0.000                1.876              0.250
+total sulfur dioxide  46.468  32.895  6.000  38.000  289.000  1.516       144      0.000                3.440              0.125
+density                0.997   0.002  0.990   0.997    1.004  0.071       436      0.000                2.814              0.000
+pH                     3.311   0.154  2.740   3.310    4.010  0.194        89      0.000                2.189              0.125
+sulphates              0.658   0.170  0.330   0.620    2.000  2.429        96      0.000                3.690              1.001
+alcohol               10.423   1.066  8.400  10.200   14.900  0.861        65      0.000                0.813              0.000
+rows with any 1.5-IQR outlier: 25.3%
+spearman with quality: {"alcohol": 0.479, "volatile acidity": -0.381, "sulphates": 0.377, "citric acid": 0.213, "total sulfur dioxide": -0.197, "chlorides": -0.19, "density": -0.177, "fixed acidity": 0.114, "free sulfur dioxide": -0.057, "pH": -0.044, "residual sugar": 0.032}
+top feature pairs: [{"a": "free sulfur dioxide", "b": "total sulfur dioxide", "rho": 0.79}, {"a": "fixed acidity", "b": "pH", "rho": -0.707}, {"a": "fixed acidity", "b": "citric acid", "rho": 0.662}, {"a": "fixed acidity", "b": "density", "rho": 0.623}, {"a": "volatile acidity", "b": "citric acid", "rho": -0.61}, {"a": "citric acid", "b": "pH", "rho": -0.548}]
+imputability R2 (dedup):
+                      r2_linear  r2_rf
+fixed acidity             0.868  0.846
+volatile acidity          0.419  0.532
+citric acid               0.672  0.737
+residual sugar            0.350  0.377
+chlorides                 0.294  0.435
+free sulfur dioxide       0.471  0.655
+total sulfur dioxide      0.529  0.658
+density                   0.833  0.839
+pH                        0.700  0.700
+sulphates                 0.286  0.363
+alcohol                   0.672  0.729
+baselines_with_duplicates:
+  majority_class         {"accuracy": 0.426, "mae": 0.727, "amae": 1.5, "macro_f1": 0.1, "qwk": 0.0, "per_class_mae": {"3": 2.0, "4": 1.0, "5": 0.0, "6": 1.0, "7": 2.0, "8": 3.0}}
+  rf_classifier          {"accuracy": 0.695, "mae": 0.335, "amae": 0.939, "macro_f1": 0.372, "qwk": 0.636, "per_class_mae": {"3": 2.0, "4": 1.34, "5": 0.2, "6": 0.27, "7": 0.54, "8": 1.28}}
+  rf_regressor_rounded   {"accuracy": 0.702, "mae": 0.326, "amae": 0.951, "macro_f1": 0.341, "qwk": 0.643, "per_class_mae": {"3": 2.0, "4": 1.32, "5": 0.19, "6": 0.27, "7": 0.54, "8": 1.39}}
+baselines_deduplicated:
+  majority_class         {"accuracy": 0.425, "mae": 0.731, "amae": 1.5, "macro_f1": 0.099, "qwk": 0.0, "per_class_mae": {"3": 2.0, "4": 1.0, "5": 0.0, "6": 1.0, "7": 2.0, "8": 3.0}}
+  rf_classifier          {"accuracy": 0.609, "mae": 0.43, "amae": 1.046, "macro_f1": 0.286, "qwk": 0.536, "per_class_mae": {"3": 2.0, "4": 1.34, "5": 0.24, "6": 0.38, "7": 0.72, "8": 1.59}}
+  rf_regressor_rounded   {"accuracy": 0.609, "mae": 0.416, "amae": 0.926, "macro_f1": 0.289, "qwk": 0.573, "per_class_mae": {"3": 1.8, "4": 1.21, "5": 0.26, "6": 0.37, "7": 0.68, "8": 1.24}}
+
+===== White wine =====
+{"rows": 4898, "features": 11, "missing_cells": 0, "duplicate_rows": 937, "duplicate_pct": 19.1, "rows_after_dedup": 3961, "feature_vectors_with_conflicting_labels": 0}
+classes: {3: 20, 4: 163, 5: 1457, 6: 2198, 7: 880, 8: 175, 9: 5}  | imbalance max/min = 439.6 | two largest classes = 74.6%
+feature stats:
+                         mean     std    min   median      max   skew  n_unique  zeros_pct  outliers_1.5iqr_pct  outliers_3iqr_pct
+fixed acidity           6.855   0.844  3.800    6.800   14.200  0.648        68      0.000                2.430              0.082
+volatile acidity        0.278   0.101  0.080    0.260    1.100  1.577       125      0.000                3.797              0.796
+citric acid             0.334   0.121  0.000    0.320    1.660  1.282        87      0.388                5.512              0.449
+residual sugar          6.391   5.072  0.600    5.200   65.800  1.077       310      0.000                0.143              0.020
+chlorides               0.046   0.022  0.009    0.043    0.346  5.023       160      0.000                4.247              2.675
+free sulfur dioxide    35.308  17.007  2.000   34.000  289.000  1.407       132      0.000                1.021              0.163
+total sulfur dioxide  138.361  42.498  9.000  134.000  440.000  0.391       251      0.000                0.388              0.041
+density                 0.994   0.003  0.987    0.994    1.039  0.978       890      0.000                0.102              0.061
+pH                      3.188   0.151  2.720    3.180    3.820  0.458       103      0.000                1.531              0.000
+sulphates               0.490   0.114  0.220    0.470    1.080  0.977        79      0.000                2.532              0.225
+alcohol                10.514   1.231  8.000   10.400   14.200  0.487       103      0.000                0.000              0.000
+rows with any 1.5-IQR outlier: 18.0%
+spearman with quality: {"alcohol": 0.44, "density": -0.348, "chlorides": -0.314, "volatile acidity": -0.197, "total sulfur dioxide": -0.197, "pH": 0.109, "fixed acidity": -0.084, "residual sugar": -0.082, "sulphates": 0.033, "free sulfur dioxide": 0.024, "citric acid": 0.018}
+top feature pairs: [{"a": "density", "b": "alcohol", "rho": -0.822}, {"a": "residual sugar", "b": "density", "rho": 0.78}, {"a": "free sulfur dioxide", "b": "total sulfur dioxide", "rho": 0.619}, {"a": "chlorides", "b": "alcohol", "rho": -0.571}, {"a": "total sulfur dioxide", "b": "density", "rho": 0.564}, {"a": "chlorides", "b": "density", "rho": 0.508}]
+imputability R2 (dedup):
+                      r2_linear  r2_rf
+fixed acidity             0.585  0.600
+volatile acidity          0.143  0.362
+citric acid               0.153  0.356
+residual sugar            0.901  0.908
+chlorides                 0.185  0.399
+free sulfur dioxide       0.438  0.515
+total sulfur dioxide      0.541  0.645
+density                   0.959  0.924
+pH                        0.493  0.547
+sulphates                 0.084  0.263
+alcohol                   0.845  0.897
+baselines_with_duplicates:
+  majority_class         {"accuracy": 0.449, "mae": 0.63, "amae": 1.714, "macro_f1": 0.089, "qwk": 0.0, "per_class_mae": {"3": 3.0, "4": 2.0, "5": 1.0, "6": 0.0, "7": 1.0, "8": 2.0, "9": 3.0}}
+  rf_classifier          {"accuracy": 0.686, "mae": 0.352, "amae": 1.181, "macro_f1": 0.421, "qwk": 0.66, "per_class_mae": {"3": 2.65, "4": 1.12, "5": 0.33, "6": 0.18, "7": 0.49, "8": 0.89, "9": 2.6}}
+  rf_regressor_rounded   {"accuracy": 0.675, "mae": 0.358, "amae": 1.136, "macro_f1": 0.361, "qwk": 0.661, "per_class_mae": {"3": 2.55, "4": 1.17, "5": 0.34, "6": 0.2, "7": 0.42, "8": 1.07, "9": 2.2}}
+baselines_deduplicated:
+  majority_class         {"accuracy": 0.451, "mae": 0.633, "amae": 1.714, "macro_f1": 0.089, "qwk": 0.0, "per_class_mae": {"3": 3.0, "4": 2.0, "5": 1.0, "6": 0.0, "7": 1.0, "8": 2.0, "9": 3.0}}
+  rf_classifier          {"accuracy": 0.557, "mae": 0.494, "amae": 1.307, "macro_f1": 0.275, "qwk": 0.5, "per_class_mae": {"3": 2.6, "4": 1.16, "5": 0.43, "6": 0.29, "7": 0.69, "8": 1.57, "9": 2.4}}
+  rf_regressor_rounded   {"accuracy": 0.559, "mae": 0.483, "amae": 1.255, "macro_f1": 0.243, "qwk": 0.524, "per_class_mae": {"3": 2.55, "4": 1.22, "5": 0.45, "6": 0.29, "7": 0.63, "8": 1.46, "9": 2.2}}
+
+red vs white SMD (white - red): {"total sulfur dioxide": 2.42, "volatile acidity": -1.72, "free sulfur dioxide": 1.38, "sulphates": -1.16, "chlorides": -1.14, "density": -1.09, "fixed acidity": -1.07, "residual sugar": 1.03, "pH": -0.8, "citric acid": 0.39, "alcohol": 0.08}
