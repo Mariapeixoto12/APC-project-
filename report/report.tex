@@ -103,6 +103,7 @@ Some features are easy to predict from the others (density: $R^2=0.83$ for red a
 
 \textbf{Car Evaluation}~\cite{uci_car}: 1728 cars described by six categorical features with ordered levels (buying price, maintenance cost, doors, persons, luggage boot, safety) and four ordered classes (\emph{unacc}, \emph{acc}, \emph{good}, \emph{vgood}).
 Each feature is encoded by the rank of its level (e.g.\ doors $2,3,4,5\text{more}\mapsto0,\dots,3$); nothing is missing.
+The 1728 rows are all the possible combinations of the levels ($4\cdot4\cdot4\cdot3\cdot3\cdot3$), so the features are independent of each other and none can be predicted from the others.
 
 \textbf{Mammographic Mass}~\cite{uci_mammo}: 961 breast masses described by five features (BI-RADS assessment, age, shape, margin and density) and a binary target, the severity (benign or malignant).
 It already has 162 missing values.
@@ -260,6 +261,33 @@ MCAR and MAR give similar values.
 In the extended protocol, the MAE of the rounded random forest regressor, averaged over imputers and mechanisms, goes from 0.408 (complete) to 0.425, 0.444 and 0.472 at 10, 20 and 40\% for red wine, and from 0.479 to 0.494, 0.510 and 0.546 for white wine.
 \todo{Mammographic Mass at 10, 20 and 40\%}
 
+\subsection{Macro-F1: the rare classes}
+
+Macro-F1 gives every class the same weight, so it shows what the MAE hides (Table~\ref{tab:f1}).
+On Car it ranks the classifiers as the MAE does without removed values, but it falls faster: the ordinal MLP goes from 0.808 to 0.440, and the MLP from 0.770 to 0.511, at 40\%, where ordinal logistic regression has 0.448.
+On Wine it stays between 0.21 and 0.23 for every classifier and rate, although the MAE is only about 0.5: with seven classes and 76.6\% of the wines in two of them, a model that predicts mostly the middle scores has a low MAE but does poorly on the rare classes.
+There, neither the imputer nor the missing rate matters much compared with the class imbalance.
+
+\begin{table}[htbp]
+\centering
+\caption{Test macro-F1 (higher is better) against the share of values removed from each of three columns: shared protocol, mean of five seeds and of MCAR and MAR. Car: mean of mean and kNN imputation; Wine: of mean, kNN and MICE, without duplicate rows. Bold: best in each column.}
+\label{tab:f1}
+\small
+\setlength{\tabcolsep}{1.9pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Car} & \multicolumn{4}{c}{Wine} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Classifier & 0\% & 10\% & 20\% & 40\% & 0\% & 10\% & 20\% & 40\% \\
+\midrule
+Linear (rounded) & .376 & .377 & .369 & .347 & .213 & .211 & .210 & .208 \\
+Ordinal LR & .575 & .543 & .490 & .448 & .211 & .210 & .209 & .207 \\
+MLP & .770 & \best{.741} & \best{.633} & \best{.511} & \best{.234} & \best{.230} & \best{.226} & .218 \\
+Ordinal MLP & \best{.808} & .674 & .562 & .440 & .229 & .228 & \best{.226} & \best{.224} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Imputation error and classification error (Wine)}
 
 In the shared protocol, kNN and MICE reduce the imputation error on Wine by about 40\% compared with the mean (NRMSE 0.61 against 1.01; the mean reaches 1.04 under MAR, where the removed values are not a random sample of the column).
@@ -325,7 +353,12 @@ Our Wine runs therefore remove the duplicates; the single-seed Wine results of t
 \textbf{Why the imputer matters little for the linear models.}
 First, the amount of missing data is modest: at 20\% per column, only 5.5--12\% of all feature cells are removed, and the most predictive wine features (alcohol, volatile acidity) are not always among the three columns.
 Second, a classifier only needs the information that survives in the other features; when the removed value can be predicted from them, the classifier can use that information directly, whether or not the imputer reconstructs the value.
-The MLPs are the exception: on Car they reach a low error by learning combinations of feature levels, so a missing level hurts them more, and a better guess (kNN) can help them more, than it does a linear model that only adds up the features.
+The MLPs are the exception: on Car they reach a low error by learning combinations of feature levels, so a missing level hurts them more than it does a linear model that only adds up the features.
+
+\textbf{Why no imputer can reconstruct Car.}
+Because the features of Car are independent, the other columns say nothing about a missing one, and no imputer can be expected to beat the column mean in squared error.
+MICE therefore ends up predicting almost the mean, which is why the two give the same MAE in most rows of Table~\ref{tab:seed42}.
+kNN has a lower MAE than the mean in 8 of the 12 five-seed settings of the MLPs, but this cannot come from more accurate values, and the differences are smaller than the standard deviation over the seeds; we do not read them as an advantage of kNN.
 
 \textbf{Ordinal models.}
 Using the order of the classes matters where the classifier would otherwise ignore it: on Car the ordinal logistic regression gains about 0.05 in MAE over rounded linear regression, while on Wine, with 11 continuous features, a rounded linear score is already a reasonable ordinal model, and Mammographic Mass has only two classes.
@@ -345,7 +378,7 @@ Across three datasets with different feature types, the choice of classifier mat
 The MLPs gained most from complete data (on Car, MAE 0.083 for the ordinal MLP against 0.224 for ordinal logistic regression) but also lost most when values went missing, ending close to the linear ordinal model at 40\%.
 On Wine, kNN and MICE reconstructed the removed values much better than the mean, but the classifiers gained little from it: the imputers changed the MAE by at most 0.013 at 20\%, within the variation between random splits.
 Using the order of the classes helped clearly only the linear model on Car.
-Mean imputation is a reasonable default for simple models when a moderate share of values is missing; kNN helped the MLPs in some settings, and MICE is worth its cost when the imputed values themselves are used.
+Mean imputation is a reasonable default for simple models when a moderate share of values is missing; on Car, where the features are independent, no imputer can recover the missing values; and MICE is worth its cost when the imputed values themselves are used.
 Future work: Mammographic Mass with only its own missing values, MNAR mechanisms, missing values in every column, and the denoising autoencoder.
 \todo{update the conclusion with the Car and Mammographic Mass results still missing}
 
