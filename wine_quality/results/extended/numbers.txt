@@ -1,0 +1,178 @@
+== EXTENDED (wine) ==
+
+-- Red wine
+
+NRMSE by imputer (mech x rate):
+mechanism      MAR                 MCAR              
+rate           0.1    0.2    0.4    0.1    0.2    0.4
+imputer                                              
+MICE linear  0.735  0.856  0.895  0.673  0.761  0.885
+MICE trees   0.684  0.737  0.818  0.619  0.673  0.804
+kNN          0.736  0.796  0.886  0.673  0.796  0.968
+mean         1.011  1.045  1.029  0.947  0.983  0.995
+median       1.023  1.063  1.026  0.955  0.994  1.009
+
+MAE RF regression (mech x rate):
+mechanism        MAR                 MCAR                 none
+rate             0.1    0.2    0.4    0.1    0.2    0.4    0.0
+imputer                                                       
+MICE linear    0.425  0.440  0.465  0.423  0.442  0.473    NaN
+MICE trees     0.423  0.443  0.455  0.414  0.436  0.478    NaN
+complete data    NaN    NaN    NaN    NaN    NaN    NaN  0.408
+kNN            0.415  0.448  0.468  0.425  0.440  0.496    NaN
+mean           0.416  0.441  0.464  0.441  0.454  0.480    NaN
+median         0.421  0.443  0.464  0.442  0.450  0.476    NaN
+
+MAE std RF regression (mech x rate):
+mechanism        MAR                 MCAR                 none
+rate             0.1    0.2    0.4    0.1    0.2    0.4    0.0
+imputer                                                       
+MICE linear    0.037  0.033  0.036  0.037  0.018  0.034    NaN
+MICE trees     0.030  0.028  0.033  0.039  0.029  0.031    NaN
+complete data    NaN    NaN    NaN    NaN    NaN    NaN  0.031
+kNN            0.022  0.026  0.031  0.034  0.023  0.036    NaN
+mean           0.031  0.028  0.034  0.032  0.032  0.029    NaN
+median         0.031  0.026  0.033  0.034  0.024  0.027    NaN
+
+MAE Ordinal LR (mech x rate):
+mechanism        MAR                 MCAR                 none
+rate             0.1    0.2    0.4    0.1    0.2    0.4    0.0
+imputer                                                       
+MICE linear    0.439  0.453  0.471  0.440  0.442  0.478    NaN
+MICE trees     0.438  0.448  0.469  0.442  0.438  0.472    NaN
+complete data    NaN    NaN    NaN    NaN    NaN    NaN  0.433
+kNN            0.443  0.450  0.473  0.443  0.438  0.480    NaN
+mean           0.451  0.465  0.472  0.449  0.454  0.484    NaN
+median         0.450  0.463  0.474  0.451  0.456  0.478    NaN
+
+MAE std Ordinal LR (mech x rate):
+mechanism        MAR                 MCAR                 none
+rate             0.1    0.2    0.4    0.1    0.2    0.4    0.0
+imputer                                                       
+MICE linear    0.023  0.033  0.027  0.027  0.020  0.037    NaN
+MICE trees     0.021  0.030  0.028  0.022  0.022  0.023    NaN
+complete data    NaN    NaN    NaN    NaN    NaN    NaN  0.021
+kNN            0.019  0.025  0.031  0.026  0.023  0.038    NaN
+mean           0.026  0.029  0.021  0.024  0.029  0.034    NaN
+median         0.028  0.028  0.022  0.027  0.028  0.031    NaN
+
+MAE Linear regression (mech x rate):
+mechanism        MAR                 MCAR                 none
+rate             0.1    0.2    0.4    0.1    0.2    0.4    0.0
+imputer                                                       
+MICE linear    0.436  0.462  0.478  0.442  0.457  0.486    NaN
+MICE trees     0.436  0.449  0.472  0.444  0.445  0.474    NaN
+complete data    NaN    NaN    NaN    NaN    NaN    NaN  0.439
+kNN            0.440  0.452  0.479  0.447  0.452  0.488    NaN
+mean           0.451  0.471  0.489  0.451  0.466  0.488    NaN
+median         0.447  0.468  0.486  0.449  0.458  0.486    NaN
+
+MAE std Linear regression (mech x rate):
+mechanism        MAR                 MCAR                 none
+rate             0.1    0.2    0.4    0.1    0.2    0.4    0.0
+imputer                                                       
+MICE linear    0.025  0.029  0.039  0.027  0.026  0.023    NaN
+MICE trees     0.022  0.025  0.031  0.027  0.026  0.028    NaN
+complete data    NaN    NaN    NaN    NaN    NaN    NaN  0.018
+kNN            0.021  0.028  0.035  0.028  0.023  0.031    NaN
+mean           0.026  0.037  0.034  0.030  0.024  0.034    NaN
+median         0.027  0.038  0.038  0.029  0.026  0.032    NaN
+
+RF regression MAE by rate (mean over imputers, mechs): {0.1: 0.425, 0.2: 0.444, 0.4: 0.472}
+
+Ordinal LR better than linear in 25 of 31 settings; diff (lin - ord) min -0.003 max 0.017 mean 0.005
+
+Spearman NRMSE vs MAE (RF regression) within mech x rate: -0.50, -0.10, 0.10, 1.00, 0.80, 0.10
+
+-- White wine
+
+NRMSE by imputer (mech x rate):
+mechanism      MAR                 MCAR              
+rate           0.1    0.2    0.4    0.1    0.2    0.4
+imputer                                              
+MICE linear  0.781  0.817  0.907  0.687  0.780  0.912
+MICE trees   0.739  0.737  0.880  0.637  0.717  0.855
+kNN          0.804  0.818  0.901  0.732  0.834  1.016
+mean         1.037  1.024  0.986  0.966  0.992  1.004
+median       1.037  1.038  0.993  0.974  1.002  1.015
+
+MAE RF regression (mech x rate):
+mechanism        MAR                 MCAR                 none
+rate             0.1    0.2    0.4    0.1    0.2    0.4    0.0
+imputer                                                       
+MICE linear    0.494  0.500  0.546  0.490  0.513  0.548    NaN
+MICE trees     0.491  0.502  0.539  0.490  0.513  0.546    NaN
+complete data    NaN    NaN    NaN    NaN    NaN    NaN  0.479
+kNN            0.488  0.504  0.545  0.495  0.515  0.553    NaN
+mean           0.501  0.508  0.538  0.497  0.516  0.550    NaN
+median         0.499  0.509  0.540  0.499  0.516  0.556    NaN
+
+MAE std RF regression (mech x rate):
+mechanism        MAR                 MCAR                 none
+rate             0.1    0.2    0.4    0.1    0.2    0.4    0.0
+imputer                                                       
+MICE linear    0.016  0.011  0.025  0.019  0.020  0.015    NaN
+MICE trees     0.015  0.013  0.023  0.018  0.020  0.014    NaN
+complete data    NaN    NaN    NaN    NaN    NaN    NaN  0.017
+kNN            0.016  0.015  0.022  0.013  0.020  0.021    NaN
+mean           0.017  0.015  0.022  0.015  0.022  0.014    NaN
+median         0.017  0.015  0.021  0.013  0.021  0.011    NaN
+
+MAE Ordinal LR (mech x rate):
+mechanism        MAR                 MCAR                 none
+rate             0.1    0.2    0.4    0.1    0.2    0.4    0.0
+imputer                                                       
+MICE linear    0.533  0.545  0.573  0.528  0.533  0.562    NaN
+MICE trees     0.529  0.532  0.563  0.524  0.531  0.550    NaN
+complete data    NaN    NaN    NaN    NaN    NaN    NaN  0.524
+kNN            0.528  0.541  0.559  0.526  0.540  0.572    NaN
+mean           0.541  0.552  0.568  0.535  0.554  0.576    NaN
+median         0.541  0.552  0.570  0.537  0.552  0.576    NaN
+
+MAE std Ordinal LR (mech x rate):
+mechanism        MAR                 MCAR                 none
+rate             0.1    0.2    0.4    0.1    0.2    0.4    0.0
+imputer                                                       
+MICE linear    0.013  0.018  0.032  0.016  0.020  0.014    NaN
+MICE trees     0.015  0.021  0.028  0.017  0.021  0.009    NaN
+complete data    NaN    NaN    NaN    NaN    NaN    NaN  0.015
+kNN            0.014  0.021  0.025  0.014  0.022  0.012    NaN
+mean           0.017  0.024  0.032  0.016  0.021  0.012    NaN
+median         0.017  0.024  0.031  0.018  0.023  0.012    NaN
+
+MAE Linear regression (mech x rate):
+mechanism        MAR                 MCAR                 none
+rate             0.1    0.2    0.4    0.1    0.2    0.4    0.0
+imputer                                                       
+MICE linear    0.542  0.548  0.575  0.534  0.539  0.567    NaN
+MICE trees     0.536  0.537  0.564  0.527  0.536  0.557    NaN
+complete data    NaN    NaN    NaN    NaN    NaN    NaN  0.526
+kNN            0.533  0.544  0.565  0.532  0.544  0.574    NaN
+mean           0.546  0.559  0.575  0.542  0.556  0.579    NaN
+median         0.545  0.559  0.575  0.541  0.557  0.582    NaN
+
+MAE std Linear regression (mech x rate):
+mechanism        MAR                 MCAR                 none
+rate             0.1    0.2    0.4    0.1    0.2    0.4    0.0
+imputer                                                       
+MICE linear    0.015  0.018  0.033  0.020  0.019  0.012    NaN
+MICE trees     0.016  0.017  0.029  0.019  0.020  0.011    NaN
+complete data    NaN    NaN    NaN    NaN    NaN    NaN  0.017
+kNN            0.016  0.018  0.028  0.017  0.021  0.011    NaN
+mean           0.019  0.022  0.033  0.018  0.019  0.010    NaN
+median         0.018  0.021  0.034  0.018  0.020  0.012    NaN
+
+RF regression MAE by rate (mean over imputers, mechs): {0.1: 0.494, 0.2: 0.51, 0.4: 0.546}
+
+Ordinal LR better than linear in 31 of 31 settings; diff (lin - ord) min 0.000 max 0.009 mean 0.005
+
+Spearman NRMSE vs MAE (RF regression) within mech x rate: 0.70, 0.90, -0.10, 1.00, 0.80, 0.90
+
+tab_wineclf:
+Ordinal LR & .433 & .457 & .524 & .547 \\
+Linear regr.\ (rounded) & .439 & .462 & .526 & .552 \\
+SVM (RBF) & .417 & .452 & .490 & .521 \\
+RF classifier & .423 & .460 & .489 & .527 \\
+RF regr.\ (rounded) & \best{.408} & \best{.447} & \best{.479} & \best{.517} \\
+MLP & .444 & .472 & .505 & .533 \\
+HGB, native NaN & .452 & .495 & .508 & .550 \\

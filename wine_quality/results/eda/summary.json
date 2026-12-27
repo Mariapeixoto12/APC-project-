@@ -1,0 +1,704 @@
+{
+  "red": {
+    "overview": {
+      "rows": 1599,
+      "features": 11,
+      "missing_cells": 0,
+      "duplicate_rows": 240,
+      "duplicate_pct": 15.0,
+      "rows_after_dedup": 1359,
+      "feature_vectors_with_conflicting_labels": 0
+    },
+    "class_distribution": {
+      "3": 10,
+      "4": 53,
+      "5": 681,
+      "6": 638,
+      "7": 199,
+      "8": 18
+    },
+    "imbalance_ratio_max_over_min": 68.1,
+    "pct_in_two_largest_classes": 82.5,
+    "feature_stats": {
+      "fixed acidity": {
+        "mean": 8.32,
+        "std": 1.741,
+        "min": 4.6,
+        "median": 7.9,
+        "max": 15.9,
+        "skew": 0.983,
+        "n_unique": 96,
+        "zeros_pct": 0.0,
+        "outliers_1.5iqr_pct": 3.064,
+        "outliers_3iqr_pct": 0.313
+      },
+      "volatile acidity": {
+        "mean": 0.528,
+        "std": 0.179,
+        "min": 0.12,
+        "median": 0.52,
+        "max": 1.58,
+        "skew": 0.672,
+        "n_unique": 143,
+        "zeros_pct": 0.0,
+        "outliers_1.5iqr_pct": 1.188,
+        "outliers_3iqr_pct": 0.063
+      },
+      "citric acid": {
+        "mean": 0.271,
+        "std": 0.195,
+        "min": 0.0,
+        "median": 0.26,
+        "max": 1.0,
+        "skew": 0.318,
+        "n_unique": 80,
+        "zeros_pct": 8.255,
+        "outliers_1.5iqr_pct": 0.063,
+        "outliers_3iqr_pct": 0.0
+      },
+      "residual sugar": {
+        "mean": 2.539,
+        "std": 1.41,
+        "min": 0.9,
+        "median": 2.2,
+        "max": 15.5,
+        "skew": 4.541,
+        "n_unique": 91,
+        "zeros_pct": 0.0,
+        "outliers_1.5iqr_pct": 9.694,
+        "outliers_3iqr_pct": 5.503
+      },
+      "chlorides": {
+        "mean": 0.087,
+        "std": 0.047,
+        "min": 0.012,
+        "median": 0.079,
+        "max": 0.611,
+        "skew": 5.68,
+        "n_unique": 153,
+        "zeros_pct": 0.0,
+        "outliers_1.5iqr_pct": 7.004,
+        "outliers_3iqr_pct": 4.19
+      },
+      "free sulfur dioxide": {
+        "mean": 15.875,
+        "std": 10.46,
+        "min": 1.0,
+        "median": 14.0,
+        "max": 72.0,
+        "skew": 1.251,
+        "n_unique": 60,
+        "zeros_pct": 0.0,
+        "outliers_1.5iqr_pct": 1.876,
+        "outliers_3iqr_pct": 0.25
+      },
+      "total sulfur dioxide": {
+        "mean": 46.468,
+        "std": 32.895,
+        "min": 6.0,
+        "median": 38.0,
+        "max": 289.0,
+        "skew": 1.516,
+        "n_unique": 144,
+        "zeros_pct": 0.0,
+        "outliers_1.5iqr_pct": 3.44,
+        "outliers_3iqr_pct": 0.125
+      },
+      "density": {
+        "mean": 0.997,
+        "std": 0.002,
+        "min": 0.99,
+        "median": 0.997,
+        "max": 1.004,
+        "skew": 0.071,
+        "n_unique": 436,
+        "zeros_pct": 0.0,
+        "outliers_1.5iqr_pct": 2.814,
+        "outliers_3iqr_pct": 0.0
+      },
+      "pH": {
+        "mean": 3.311,
+        "std": 0.154,
+        "min": 2.74,
+        "median": 3.31,
+        "max": 4.01,
+        "skew": 0.194,
+        "n_unique": 89,
+        "zeros_pct": 0.0,
+        "outliers_1.5iqr_pct": 2.189,
+        "outliers_3iqr_pct": 0.125
+      },
+      "sulphates": {
+        "mean": 0.658,
+        "std": 0.17,
+        "min": 0.33,
+        "median": 0.62,
+        "max": 2.0,
+        "skew": 2.429,
+        "n_unique": 96,
+        "zeros_pct": 0.0,
+        "outliers_1.5iqr_pct": 3.69,
+        "outliers_3iqr_pct": 1.001
+      },
+      "alcohol": {
+        "mean": 10.423,
+        "std": 1.066,
+        "min": 8.4,
+        "median": 10.2,
+        "max": 14.9,
+        "skew": 0.861,
+        "n_unique": 65,
+        "zeros_pct": 0.0,
+        "outliers_1.5iqr_pct": 0.813,
+        "outliers_3iqr_pct": 0.0
+      }
+    },
+    "rows_with_any_iqr_outlier_pct": 25.3,
+    "spearman_with_quality": {
+      "alcohol": 0.479,
+      "volatile acidity": -0.381,
+      "sulphates": 0.377,
+      "citric acid": 0.213,
+      "total sulfur dioxide": -0.197,
+      "chlorides": -0.19,
+      "density": -0.177,
+      "fixed acidity": 0.114,
+      "free sulfur dioxide": -0.057,
+      "pH": -0.044,
+      "residual sugar": 0.032
+    },
+    "top_feature_pairs": [
+      {
+        "a": "free sulfur dioxide",
+        "b": "total sulfur dioxide",
+        "rho": 0.79
+      },
+      {
+        "a": "fixed acidity",
+        "b": "pH",
+        "rho": -0.707
+      },
+      {
+        "a": "fixed acidity",
+        "b": "citric acid",
+        "rho": 0.662
+      },
+      {
+        "a": "fixed acidity",
+        "b": "density",
+        "rho": 0.623
+      },
+      {
+        "a": "volatile acidity",
+        "b": "citric acid",
+        "rho": -0.61
+      },
+      {
+        "a": "citric acid",
+        "b": "pH",
+        "rho": -0.548
+      }
+    ],
+    "imputability_r2": {
+      "fixed acidity": {
+        "r2_linear": 0.868,
+        "r2_rf": 0.846
+      },
+      "volatile acidity": {
+        "r2_linear": 0.419,
+        "r2_rf": 0.532
+      },
+      "citric acid": {
+        "r2_linear": 0.672,
+        "r2_rf": 0.737
+      },
+      "residual sugar": {
+        "r2_linear": 0.35,
+        "r2_rf": 0.377
+      },
+      "chlorides": {
+        "r2_linear": 0.294,
+        "r2_rf": 0.435
+      },
+      "free sulfur dioxide": {
+        "r2_linear": 0.471,
+        "r2_rf": 0.655
+      },
+      "total sulfur dioxide": {
+        "r2_linear": 0.529,
+        "r2_rf": 0.658
+      },
+      "density": {
+        "r2_linear": 0.833,
+        "r2_rf": 0.839
+      },
+      "pH": {
+        "r2_linear": 0.7,
+        "r2_rf": 0.7
+      },
+      "sulphates": {
+        "r2_linear": 0.286,
+        "r2_rf": 0.363
+      },
+      "alcohol": {
+        "r2_linear": 0.672,
+        "r2_rf": 0.729
+      }
+    },
+    "baselines_with_duplicates": {
+      "majority_class": {
+        "accuracy": 0.426,
+        "mae": 0.727,
+        "amae": 1.5,
+        "macro_f1": 0.1,
+        "qwk": 0.0,
+        "per_class_mae": {
+          "3": 2.0,
+          "4": 1.0,
+          "5": 0.0,
+          "6": 1.0,
+          "7": 2.0,
+          "8": 3.0
+        }
+      },
+      "rf_classifier": {
+        "accuracy": 0.695,
+        "mae": 0.335,
+        "amae": 0.939,
+        "macro_f1": 0.372,
+        "qwk": 0.636,
+        "per_class_mae": {
+          "3": 2.0,
+          "4": 1.34,
+          "5": 0.2,
+          "6": 0.27,
+          "7": 0.54,
+          "8": 1.28
+        }
+      },
+      "rf_regressor_rounded": {
+        "accuracy": 0.702,
+        "mae": 0.326,
+        "amae": 0.951,
+        "macro_f1": 0.341,
+        "qwk": 0.643,
+        "per_class_mae": {
+          "3": 2.0,
+          "4": 1.32,
+          "5": 0.19,
+          "6": 0.27,
+          "7": 0.54,
+          "8": 1.39
+        }
+      }
+    },
+    "baselines_deduplicated": {
+      "majority_class": {
+        "accuracy": 0.425,
+        "mae": 0.731,
+        "amae": 1.5,
+        "macro_f1": 0.099,
+        "qwk": 0.0,
+        "per_class_mae": {
+          "3": 2.0,
+          "4": 1.0,
+          "5": 0.0,
+          "6": 1.0,
+          "7": 2.0,
+          "8": 3.0
+        }
+      },
+      "rf_classifier": {
+        "accuracy": 0.609,
+        "mae": 0.43,
+        "amae": 1.046,
+        "macro_f1": 0.286,
+        "qwk": 0.536,
+        "per_class_mae": {
+          "3": 2.0,
+          "4": 1.34,
+          "5": 0.24,
+          "6": 0.38,
+          "7": 0.72,
+          "8": 1.59
+        }
+      },
+      "rf_regressor_rounded": {
+        "accuracy": 0.609,
+        "mae": 0.416,
+        "amae": 0.926,
+        "macro_f1": 0.289,
+        "qwk": 0.573,
+        "per_class_mae": {
+          "3": 1.8,
+          "4": 1.21,
+          "5": 0.26,
+          "6": 0.37,
+          "7": 0.68,
+          "8": 1.24
+        }
+      }
+    }
+  },
+  "white": {
+    "overview": {
+      "rows": 4898,
+      "features": 11,
+      "missing_cells": 0,
+      "duplicate_rows": 937,
+      "duplicate_pct": 19.1,
+      "rows_after_dedup": 3961,
+      "feature_vectors_with_conflicting_labels": 0
+    },
+    "class_distribution": {
+      "3": 20,
+      "4": 163,
+      "5": 1457,
+      "6": 2198,
+      "7": 880,
+      "8": 175,
+      "9": 5
+    },
+    "imbalance_ratio_max_over_min": 439.6,
+    "pct_in_two_largest_classes": 74.6,
+    "feature_stats": {
+      "fixed acidity": {
+        "mean": 6.855,
+        "std": 0.844,
+        "min": 3.8,
+        "median": 6.8,
+        "max": 14.2,
+        "skew": 0.648,
+        "n_unique": 68,
+        "zeros_pct": 0.0,
+        "outliers_1.5iqr_pct": 2.43,
+        "outliers_3iqr_pct": 0.082
+      },
+      "volatile acidity": {
+        "mean": 0.278,
+        "std": 0.101,
+        "min": 0.08,
+        "median": 0.26,
+        "max": 1.1,
+        "skew": 1.577,
+        "n_unique": 125,
+        "zeros_pct": 0.0,
+        "outliers_1.5iqr_pct": 3.797,
+        "outliers_3iqr_pct": 0.796
+      },
+      "citric acid": {
+        "mean": 0.334,
+        "std": 0.121,
+        "min": 0.0,
+        "median": 0.32,
+        "max": 1.66,
+        "skew": 1.282,
+        "n_unique": 87,
+        "zeros_pct": 0.388,
+        "outliers_1.5iqr_pct": 5.512,
+        "outliers_3iqr_pct": 0.449
+      },
+      "residual sugar": {
+        "mean": 6.391,
+        "std": 5.072,
+        "min": 0.6,
+        "median": 5.2,
+        "max": 65.8,
+        "skew": 1.077,
+        "n_unique": 310,
+        "zeros_pct": 0.0,
+        "outliers_1.5iqr_pct": 0.143,
+        "outliers_3iqr_pct": 0.02
+      },
+      "chlorides": {
+        "mean": 0.046,
+        "std": 0.022,
+        "min": 0.009,
+        "median": 0.043,
+        "max": 0.346,
+        "skew": 5.023,
+        "n_unique": 160,
+        "zeros_pct": 0.0,
+        "outliers_1.5iqr_pct": 4.247,
+        "outliers_3iqr_pct": 2.675
+      },
+      "free sulfur dioxide": {
+        "mean": 35.308,
+        "std": 17.007,
+        "min": 2.0,
+        "median": 34.0,
+        "max": 289.0,
+        "skew": 1.407,
+        "n_unique": 132,
+        "zeros_pct": 0.0,
+        "outliers_1.5iqr_pct": 1.021,
+        "outliers_3iqr_pct": 0.163
+      },
+      "total sulfur dioxide": {
+        "mean": 138.361,
+        "std": 42.498,
+        "min": 9.0,
+        "median": 134.0,
+        "max": 440.0,
+        "skew": 0.391,
+        "n_unique": 251,
+        "zeros_pct": 0.0,
+        "outliers_1.5iqr_pct": 0.388,
+        "outliers_3iqr_pct": 0.041
+      },
+      "density": {
+        "mean": 0.994,
+        "std": 0.003,
+        "min": 0.987,
+        "median": 0.994,
+        "max": 1.039,
+        "skew": 0.978,
+        "n_unique": 890,
+        "zeros_pct": 0.0,
+        "outliers_1.5iqr_pct": 0.102,
+        "outliers_3iqr_pct": 0.061
+      },
+      "pH": {
+        "mean": 3.188,
+        "std": 0.151,
+        "min": 2.72,
+        "median": 3.18,
+        "max": 3.82,
+        "skew": 0.458,
+        "n_unique": 103,
+        "zeros_pct": 0.0,
+        "outliers_1.5iqr_pct": 1.531,
+        "outliers_3iqr_pct": 0.0
+      },
+      "sulphates": {
+        "mean": 0.49,
+        "std": 0.114,
+        "min": 0.22,
+        "median": 0.47,
+        "max": 1.08,
+        "skew": 0.977,
+        "n_unique": 79,
+        "zeros_pct": 0.0,
+        "outliers_1.5iqr_pct": 2.532,
+        "outliers_3iqr_pct": 0.225
+      },
+      "alcohol": {
+        "mean": 10.514,
+        "std": 1.231,
+        "min": 8.0,
+        "median": 10.4,
+        "max": 14.2,
+        "skew": 0.487,
+        "n_unique": 103,
+        "zeros_pct": 0.0,
+        "outliers_1.5iqr_pct": 0.0,
+        "outliers_3iqr_pct": 0.0
+      }
+    },
+    "rows_with_any_iqr_outlier_pct": 18.0,
+    "spearman_with_quality": {
+      "alcohol": 0.44,
+      "density": -0.348,
+      "chlorides": -0.314,
+      "volatile acidity": -0.197,
+      "total sulfur dioxide": -0.197,
+      "pH": 0.109,
+      "fixed acidity": -0.084,
+      "residual sugar": -0.082,
+      "sulphates": 0.033,
+      "free sulfur dioxide": 0.024,
+      "citric acid": 0.018
+    },
+    "top_feature_pairs": [
+      {
+        "a": "density",
+        "b": "alcohol",
+        "rho": -0.822
+      },
+      {
+        "a": "residual sugar",
+        "b": "density",
+        "rho": 0.78
+      },
+      {
+        "a": "free sulfur dioxide",
+        "b": "total sulfur dioxide",
+        "rho": 0.619
+      },
+      {
+        "a": "chlorides",
+        "b": "alcohol",
+        "rho": -0.571
+      },
+      {
+        "a": "total sulfur dioxide",
+        "b": "density",
+        "rho": 0.564
+      },
+      {
+        "a": "chlorides",
+        "b": "density",
+        "rho": 0.508
+      }
+    ],
+    "imputability_r2": {
+      "fixed acidity": {
+        "r2_linear": 0.585,
+        "r2_rf": 0.6
+      },
+      "volatile acidity": {
+        "r2_linear": 0.143,
+        "r2_rf": 0.362
+      },
+      "citric acid": {
+        "r2_linear": 0.153,
+        "r2_rf": 0.356
+      },
+      "residual sugar": {
+        "r2_linear": 0.901,
+        "r2_rf": 0.908
+      },
+      "chlorides": {
+        "r2_linear": 0.185,
+        "r2_rf": 0.399
+      },
+      "free sulfur dioxide": {
+        "r2_linear": 0.438,
+        "r2_rf": 0.515
+      },
+      "total sulfur dioxide": {
+        "r2_linear": 0.541,
+        "r2_rf": 0.645
+      },
+      "density": {
+        "r2_linear": 0.959,
+        "r2_rf": 0.924
+      },
+      "pH": {
+        "r2_linear": 0.493,
+        "r2_rf": 0.547
+      },
+      "sulphates": {
+        "r2_linear": 0.084,
+        "r2_rf": 0.263
+      },
+      "alcohol": {
+        "r2_linear": 0.845,
+        "r2_rf": 0.897
+      }
+    },
+    "baselines_with_duplicates": {
+      "majority_class": {
+        "accuracy": 0.449,
+        "mae": 0.63,
+        "amae": 1.714,
+        "macro_f1": 0.089,
+        "qwk": 0.0,
+        "per_class_mae": {
+          "3": 3.0,
+          "4": 2.0,
+          "5": 1.0,
+          "6": 0.0,
+          "7": 1.0,
+          "8": 2.0,
+          "9": 3.0
+        }
+      },
+      "rf_classifier": {
+        "accuracy": 0.686,
+        "mae": 0.352,
+        "amae": 1.181,
+        "macro_f1": 0.421,
+        "qwk": 0.66,
+        "per_class_mae": {
+          "3": 2.65,
+          "4": 1.12,
+          "5": 0.33,
+          "6": 0.18,
+          "7": 0.49,
+          "8": 0.89,
+          "9": 2.6
+        }
+      },
+      "rf_regressor_rounded": {
+        "accuracy": 0.675,
+        "mae": 0.358,
+        "amae": 1.136,
+        "macro_f1": 0.361,
+        "qwk": 0.661,
+        "per_class_mae": {
+          "3": 2.55,
+          "4": 1.17,
+          "5": 0.34,
+          "6": 0.2,
+          "7": 0.42,
+          "8": 1.07,
+          "9": 2.2
+        }
+      }
+    },
+    "baselines_deduplicated": {
+      "majority_class": {
+        "accuracy": 0.451,
+        "mae": 0.633,
+        "amae": 1.714,
+        "macro_f1": 0.089,
+        "qwk": 0.0,
+        "per_class_mae": {
+          "3": 3.0,
+          "4": 2.0,
+          "5": 1.0,
+          "6": 0.0,
+          "7": 1.0,
+          "8": 2.0,
+          "9": 3.0
+        }
+      },
+      "rf_classifier": {
+        "accuracy": 0.557,
+        "mae": 0.494,
+        "amae": 1.307,
+        "macro_f1": 0.275,
+        "qwk": 0.5,
+        "per_class_mae": {
+          "3": 2.6,
+          "4": 1.16,
+          "5": 0.43,
+          "6": 0.29,
+          "7": 0.69,
+          "8": 1.57,
+          "9": 2.4
+        }
+      },
+      "rf_regressor_rounded": {
+        "accuracy": 0.559,
+        "mae": 0.483,
+        "amae": 1.255,
+        "macro_f1": 0.243,
+        "qwk": 0.524,
+        "per_class_mae": {
+          "3": 2.55,
+          "4": 1.22,
+          "5": 0.45,
+          "6": 0.29,
+          "7": 0.63,
+          "8": 1.46,
+          "9": 2.2
+        }
+      }
+    }
+  },
+  "red_vs_white_standardized_mean_diff": {
+    "total sulfur dioxide": 2.42,
+    "volatile acidity": -1.72,
+    "free sulfur dioxide": 1.38,
+    "sulphates": -1.16,
+    "chlorides": -1.14,
+    "density": -1.09,
+    "fixed acidity": -1.07,
+    "residual sugar": 1.03,
+    "pH": -0.8,
+    "citric acid": 0.39,
+    "alcohol": 0.08
+  }
+}
