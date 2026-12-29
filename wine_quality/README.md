@@ -36,22 +36,22 @@ Run `python eda_wine.py` to recreate `results/eda/`.
 
 ## 1. Wine with the code of the group notebook
 `src/run_with_group_notebook.py` reads the group notebook
-(`../imputation_ordinal_classification_mlp_clear.ipynb`) **as it is** and runs its own
+(`../final_version/imputation_ordinal_classification_final.ipynb`) **as it is** and runs its own
 function cells on the local files, so Wine uses exactly the same splits, missingness
 (MCAR/MAR in three random columns), imputers (mean, kNN with k tuned on validation, MICE)
-and classifiers (rounded linear regression, ordinal logistic regression, MLP, ordinal MLP)
+and classifiers (rounded linear regression, standard and ordinal logistic regression, MLP, ordinal MLP)
 as the other datasets. It changes only these things, in memory — the notebook file is not
 modified:
 - the local CSV files replace `ucimlrepo`;
-- `logistic_at.py`, a re-implementation of the same all-threshold model, replaces
-  `mord.LogisticAT` (`mord` could not be installed);
+- if `mord` is not installed, `logistic_at.py`, a re-implementation of the same all-threshold
+  model, replaces `mord.LogisticAT` (the results here use `mord`);
 - duplicate rows are removed (red and white together: 6497 → 5318 rows);
 - `run_experiment` also returns the test rows, to compute the imputation error
   (NRMSE = RMSE / standard deviation of the column, only on the removed cells).
 
 ```
 cd src
-python run_with_group_notebook.py          # 5 seeds x 10/20/40 % x MCAR/MAR x 3 imputers (about 12 min)
+python run_with_group_notebook.py          # 5 seeds x 10/20/40 % x MCAR/MAR x 3 imputers (about 20 min)
 python run_with_group_notebook.py --quick  # one seed, 20 % (under a minute)
 python plot_group_notebook.py              # summary.csv and figures in results/group_notebook/
 ```
@@ -89,15 +89,16 @@ MCAR and MAR; 0% = no values removed):
 | Classifier | 0% | 10% | 20% | 40% |
 |---|---|---|---|---|
 | Linear regression (rounded) | 0.523 | 0.525 | 0.526 | 0.530 |
-| Ordinal logistic regression | 0.517 | 0.521 | 0.525 | 0.528 |
+| Logistic regression | 0.513 | 0.518 | 0.522 | 0.528 |
+| Ordinal logistic regression | 0.517 | 0.521 | 0.525 | 0.529 |
 | MLP | 0.493 | 0.503 | 0.506 | 0.515 |
 | Ordinal MLP | 0.497 | 0.499 | 0.504 | 0.509 |
 
 - kNN and MICE reconstruct the removed values much better than the mean (NRMSE 0.61 against
-  1.01), but at 20% the imputers change the MAE by at most 0.006 for the linear models and
+  1.01), but at 20% the imputers change the MAE by at most 0.007 for the linear and logistic models and
   0.013 for the MLPs, within the variation between seeds (0.004–0.024).
-- Ordinal logistic regression beats rounded linear regression in 16 of 18 settings, but by
-  at most 0.005; the ordinal MLP beats the MLP in 14 of 18.
+- Ordinal logistic regression beats rounded linear regression in 15 of 18 settings, but by
+  at most 0.005; standard logistic regression beats the ordinal one in 14 of 18, by 0.002 on average; the ordinal MLP beats the MLP in 14 of 18.
 
 ![MAE vs missing rate](results/group_notebook/fig_mae_vs_rate.png)
 

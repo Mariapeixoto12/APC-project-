@@ -17,9 +17,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
-BLUE, ORANGE, AQUA, YELLOW, GRAY = "#257de0", "#f47230", "#00b894", "#f2a600", "#898781"
+BLUE, ORANGE, AQUA, YELLOW, PURPLE, GRAY = \
+    "#257de0", "#f47230", "#00b894", "#f2a600", "#8e44ad", "#898781"
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
-CLFS = [("linear", "Linear regression (rounded)", ORANGE, "--"), ("ordinal", "Ordinal LR", BLUE, "-"),
+CLFS = [("linear", "Linear regression (rounded)", ORANGE, "--"), ("logistic", "Logistic regression", PURPLE, ":"),
+        ("ordinal", "Ordinal LR", BLUE, "-"),
         ("mlp_clf", "MLP", YELLOW, "--"), ("mlp_ordinal", "Ordinal MLP", AQUA, "-")]
 IMPS = [("mean", "mean", ORANGE), ("knn", "kNN", AQUA), ("mice", "MICE", BLUE)]
 MECHS = [("mcar", "MCAR"), ("mar", "MAR")]
