@@ -43,11 +43,11 @@
 \begin{abstract}
 Most classifiers need complete inputs, so missing values are usually filled in (imputed) before training.
 We study how the choice of imputer affects \emph{ordinal} classification, where the classes have a natural order and an error of two classes is worse than an error of one, on three UCI datasets: Wine Quality, Car Evaluation and Mammographic Mass.
-Values are removed from three columns completely at random (MCAR) or at random given another feature (MAR), imputed with the mean, $k$-nearest neighbours (kNN) or MICE, and four classifiers are trained: rounded linear regression, ordinal logistic regression, a multilayer perceptron (MLP) and an ordinal MLP.
+Values are removed from three columns completely at random (MCAR) or at random given another feature (MAR), imputed with the mean, $k$-nearest neighbours (kNN) or MICE, and rounded linear regression, standard and ordinal logistic regression, a multilayer perceptron (MLP) and an ordinal MLP are trained.
 The classifier matters more than the imputer.
-On Car the MLPs reach a mean absolute error (MAE) of 0.08--0.11 without missing values, against 0.22 for ordinal logistic regression, but lose much of this advantage as values go missing (0.26--0.27 against 0.28 at 40\%).
+On Car the MLPs reach a mean absolute error (MAE) of 0.08--0.11 without missing values, against 0.22 for ordinal logistic regression, but lose much of this advantage as values go missing (0.27 against 0.28 at 40\%); its features are independent, so no imputer recovers the removed values better than the mean.
 On Wine, with duplicate rows removed, the imputers change the MAE by at most 0.013 at 20\% missing values, although kNN and MICE reconstruct the removed values much better than the mean (normalised RMSE 0.61 against 1.01); a second protocol with five imputers and cross-validation confirms that a better reconstruction brings only small gains.
-\todo{complete with the Mammographic Mass results once they are run with several seeds}
+On Mammographic Mass the logistic models have the lowest average MAE, by a small margin, and the imputers again change little (at most 0.007 at 20\%).
 \end{abstract}
 
 % =====================================================================================
@@ -65,8 +65,8 @@ This project asks: \emph{as more values go missing, which way of filling them in
 Our contributions are:
 \begin{itemize}
   \item a simulation pipeline that removes values from complete data under MCAR and MAR, imputes them and trains ordinal and non-ordinal classifiers, including an ordinal MLP;
-  \item a comparison of three imputers and four classifiers on three datasets that differ in feature types and natural missing values, extended on Wine to five imputers and seven classifiers with cross-validation;
-  \item on Wine, a measurement of how close the imputed values are to the true ones, which shows that a better reconstruction does not translate into a proportionally better classifier.
+  \item a comparison of three imputers and five classifiers on three datasets that differ in feature types and natural missing values, extended on Wine to five imputers and more classifiers with cross-validation;
+  \item a measurement of how close the imputed values are to the true ones, which shows that a better reconstruction does not translate into a proportionally better classifier.
 \end{itemize}
 
 % =====================================================================================
@@ -108,7 +108,9 @@ The 1728 rows are all the possible combinations of the levels ($4\cdot4\cdot4\cd
 \textbf{Mammographic Mass}~\cite{uci_mammo}: 961 breast masses described by five features (BI-RADS assessment, age, shape, margin and density) and a binary target, the severity (benign or malignant).
 It already has 162 missing values.
 With two classes it is the degenerate ordinal case, where the MAE equals the error rate.
-The shared notebook uses all five features; the first standalone scripts leave BI-RADS out. \todo{decide whether BI-RADS is kept}
+We keep all five features, including BI-RADS.
+This is the radiologist's own assessment of how suspicious the mass is, so it is already close to the diagnosis, and the dataset documentation marks it as non-predictive: it probably makes the classification easier, and the results on this dataset should be read with this in mind.
+One BI-RADS value is 55, outside the scale and probably a typing error for 5; it was not corrected, and we show its effect in Section~\ref{sec:imperr}.
 
 \begin{table}[htbp]
 \centering
@@ -132,7 +134,7 @@ Mammographic & 961 & 5 & mixed & 2 & 162 \\
 \label{sec:method}
 
 Figure~\ref{fig:pipeline} shows the pipeline.
-Because we remove the values ourselves, we know the true value of every gap, so the imputation error can be measured as well as the classification error; following the feedback at the intermediate presentation, we measured it for Wine.
+Because we remove the values ourselves, we know the true value of every gap, so the imputation error can be measured as well as the classification error; following the feedback at the intermediate presentation, we measured it too.
 
 \begin{figure}[htbp]
 \centering
@@ -170,19 +172,19 @@ MNAR is not studied.
 \textbf{Imputers.}
 Mean imputation (and median, in the extended protocol); kNN imputation on standardised features, with $k\in\{3,5,10,20\}$ chosen on the validation part by QWK ($k=5$ in the extended protocol); and MICE as implemented by scikit-learn's \texttt{IterativeImputer} (10 rounds, one imputed dataset).
 The extended protocol adds MICE with extremely randomised trees (30 trees, 4 rounds).
-The denoising autoencoder planned in our proposal was not implemented; the proposal allowed the scope to be reduced. \todo{confirm with the group}
+The denoising autoencoder planned in our proposal was not implemented; the proposal allowed the scope to be reduced.
 
 \textbf{Classifiers.}
-Ordinal logistic regression (the all-threshold model of the \texttt{mord} library, with $\alpha=1$, on standardised features), and, as a non-ordinal baseline, linear regression whose prediction is rounded to the nearest class and clipped to the class range.
+Ordinal logistic regression (the all-threshold model of the \texttt{mord} library, with $\alpha=1$, on standardised features), and two baselines: linear regression, whose prediction is rounded to the nearest class and clipped to the class range, and standard (multinomial) logistic regression with an $L_2$ penalty ($C=1$), which ignores the order of the classes.
 The shared protocol also trains a multilayer perceptron (MLP; two hidden layers of 64 and 32 ReLU units, Adam, $L_2$ penalty $10^{-3}$, early stopping on 10\% of the training data) and an \emph{ordinal MLP} with the same network and $K-1$ sigmoid outputs, where output $k$ estimates $P(y>k)$; the outputs are made non-increasing and the prediction is the number of outputs above 0.5.
-With two classes, as in Mammographic Mass, the two MLPs are the same model.
+With two classes, as in Mammographic Mass, the two MLPs are the same model, and so are, in practice, the two logistic regressions: they gave the same results in every run.
 The extended protocol uses our own implementation of the proportional-odds model with an $L_2$ penalty as ordinal logistic regression, and adds an RBF support vector machine, a random forest classifier (100 trees), a random forest \emph{regressor} with rounded output (100 trees), an MLP (64 and 32 units, early stopping), and histogram gradient boosting trained directly on the incomplete data, which handles missing values without imputation.
 
 \textbf{Protocols.}
 \emph{Shared protocol.} Each dataset is split into stratified training (60\%), validation (20\%) and test (20\%) parts; values are removed from the three parts separately; imputers and classifiers are fitted on the training part; we report test metrics.
-The three datasets were compared at 20\% with one seed (42); Car was also run at 10, 20 and 40\% with five seeds (1, 21, 42, 100, 123), which change the split, the columns and the removed cells, with mean and kNN imputation, and without removed values.
-Wine Quality was run with the same code at 10, 20 and 40\% with the five seeds and the three imputers, after removing duplicate rows (5318 rows), and with the imputation error; there, ordinal logistic regression used a re-implementation of the same all-threshold model, because \texttt{mord} could not be installed in that environment.
-\todo{Mammographic Mass with five seeds and 10, 20 and 40\%; Car with MICE in the five-seed runs}
+Car and Mammographic Mass were run at 10, 20 and 40\% and without removed values, with the three imputers and five seeds (1, 21, 42, 100, 123), which change the split, the columns and the removed cells.
+Wine Quality was run with the same settings and seeds, after removing duplicate rows (5318 rows).
+In the runs without removed values, the natural gaps of Mammographic Mass are filled with the mean.
 
 \emph{Extended protocol (Wine).} Red and white wines are studied separately, after removing duplicates, and classes with fewer than 30 wines are merged with their neighbour (3 with 4 in both wines, 8 with 7 in red and 9 with 8 in white).
 Values are removed from the whole table, with $r$ defined as the fraction of all feature cells; under MAR, 30\% of the columns act as complete drivers and a logistic model with a calibrated intercept sets the removal probability of the others.
@@ -191,7 +193,8 @@ We use stratified 5-fold cross-validation repeated on three independent masks pe
 
 \textbf{Metrics.}
 MAE $=\frac1n\sum_i|\hat y_i-y_i|$, in classes (main metric); QWK; accuracy; and macro-F1.
-The imputation error (Wine) is computed only on the removed cells: for each column $j$, $\mathrm{NRMSE}_j=\mathrm{RMSE}_j/\sigma_j$, where $\sigma_j$ is the standard deviation of the column, so that 0 is perfect and about 1 is what the column mean achieves under MCAR; it is averaged over the columns that lost values.
+The imputation error is computed only on the removed cells: for each column $j$, $\mathrm{NRMSE}_j=\mathrm{RMSE}_j/\sigma_j$, where $\sigma_j$ is the standard deviation of the column (in the test part for Wine, in the training part for the other two), so that 0 is perfect and about 1 is what the column mean achieves under MCAR; it is averaged over the columns that lost values.
+For Car and Mammographic Mass, kNN uses $k=5$ in this measurement.
 
 % =====================================================================================
 \section{Results}
@@ -199,8 +202,8 @@ The imputation error (Wine) is computed only on the removed cells: for each colu
 
 \begin{table*}[t]
 \centering
-\caption{Test MAE with 20\% of the values removed from three columns (shared protocol, one seed). As in the group notebook, Wine Quality keeps the duplicate rows and Mammographic Mass keeps BI-RADS. Bold: best classifier in each column of a dataset. On Mammographic Mass (two classes) the two MLPs are the same model.}
-\label{tab:seed42}
+\caption{Test MAE with 20\% of the values removed from three columns (shared protocol, mean of five seeds; Wine without duplicate rows). Bold: best classifier in each column of a dataset. On Mammographic Mass (two classes) the two MLPs are the same model, and the two logistic regressions gave the same results.}
+\label{tab:mae20}
 \small
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
@@ -208,20 +211,23 @@ The imputation error (Wine) is computed only on the removed cells: for each colu
 \cmidrule(lr){3-5}\cmidrule(l){6-8}
 Dataset & Classifier & mean & kNN & MICE & mean & kNN & MICE \\
 \midrule
-\multirow{4}{*}{Car} & Linear regr.\ (rounded) & .338 & .344 & .341 & .312 & .309 & .315 \\
- & Ordinal LR & .315 & .303 & .315 & .306 & .303 & .306 \\
- & MLP & .298 & .289 & .298 & .234 & \best{.202} & \best{.188} \\
- & Ordinal MLP & \best{.249} & \best{.225} & \best{.249} & \best{.211} & .243 & .211 \\
+\multirow{5}{*}{Car} & Linear regr.\ (rounded) & .304 & .310 & .305 & .312 & .313 & .313 \\
+ & Logistic regr. & .260 & .266 & .262 & .264 & .272 & .264 \\
+ & Ordinal LR & .269 & .265 & .268 & .264 & .271 & .264 \\
+ & MLP & \best{.206} & .201 & \best{.205} & \best{.199} & \best{.194} & \best{.189} \\
+ & Ordinal MLP & .247 & \best{.194} & .248 & \best{.199} & .200 & .198 \\
 \midrule
-\multirow{4}{*}{Wine} & Linear regr.\ (rounded) & .543 & .539 & .525 & .548 & .535 & .530 \\
- & Ordinal LR & .542 & .528 & .519 & .542 & .534 & .529 \\
- & MLP & \best{.513} & \best{.486} & \best{.500} & .504 & \best{.477} & .512 \\
- & Ordinal MLP & .531 & .489 & .510 & \best{.497} & .482 & \best{.509} \\
+\multirow{5}{*}{Wine} & Linear regr.\ (rounded) & .532 & .526 & .526 & .526 & .526 & .521 \\
+ & Logistic regr. & .525 & .520 & .522 & .526 & .519 & .520 \\
+ & Ordinal LR & .528 & .523 & .524 & .525 & .526 & .522 \\
+ & MLP & .507 & .502 & \best{.502} & .514 & .509 & \best{.502} \\
+ & Ordinal MLP & \best{.503} & \best{.501} & .507 & \best{.503} & \best{.501} & .506 \\
 \midrule
-\multirow{4}{*}{Mammographic} & Linear regr.\ (rounded) & .187 & .176 & .171 & .207 & .218 & .192 \\
- & Ordinal LR & \best{.161} & \best{.150} & .161 & \best{.197} & \best{.197} & .202 \\
- & MLP & .166 & .187 & \best{.155} & \best{.197} & \best{.197} & \best{.187} \\
- & Ordinal MLP & .166 & .187 & \best{.155} & \best{.197} & \best{.197} & \best{.187} \\
+\multirow{5}{*}{Mammographic} & Linear regr.\ (rounded) & .201 & .199 & .202 & .191 & .198 & .196 \\
+ & Logistic regr. & \best{.189} & \best{.188} & \best{.192} & .192 & .190 & .190 \\
+ & Ordinal LR & \best{.189} & \best{.188} & \best{.192} & .192 & .190 & .190 \\
+ & MLP & .198 & .202 & .196 & \best{.190} & \best{.185} & \best{.187} \\
+ & Ordinal MLP & .198 & .202 & .196 & \best{.190} & \best{.185} & \best{.187} \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -229,48 +235,53 @@ Dataset & Classifier & mean & kNN & MICE & mean & kNN & MICE \\
 \subsection{Effect of the classifier}
 
 On Car the MLPs are much better than the linear models.
-Without removed values (five seeds) the ordinal MLP reaches an MAE of $0.083\pm0.009$ and the MLP $0.105\pm0.054$, against $0.224\pm0.018$ for ordinal logistic regression and $0.290\pm0.012$ for rounded linear regression (QWK 0.915, 0.857, 0.746 and 0.589).
-With 20\% removed (Table~\ref{tab:seed42}), the MLPs stay ahead (0.188--0.298 against 0.303--0.344).
-On Wine the MLPs are also the best: 0.493--0.497 against 0.517--0.523 without removed values, after removing duplicates.
-On Mammographic Mass all classifiers fall between 0.150 and 0.218, and ordinal logistic regression is the best or tied in four of the six settings.
+Without removed values (five seeds) the ordinal MLP reaches an MAE of $0.083\pm0.009$ and the MLP $0.105\pm0.054$, against $0.214\pm0.018$ for standard and $0.224\pm0.018$ for ordinal logistic regression, and $0.290\pm0.012$ for rounded linear regression (QWK 0.915, 0.857, 0.734, 0.746 and 0.589).
+With 20\% removed (Table~\ref{tab:mae20}), the MLPs stay ahead (0.189--0.248 against 0.260--0.313).
+On Wine the MLPs are also the best: 0.493--0.497 against 0.513--0.523 without removed values.
+On Mammographic Mass they are not: without removed values the logistic models have the lowest MAE ($0.176\pm0.028$), followed by rounded linear regression ($0.191\pm0.024$) and the MLP ($0.196\pm0.029$).
+It is a small dataset (577 training rows), and the differences are smaller than the variation between seeds.
 
-Using the order of the classes helps the linear model on Car: ordinal logistic regression beats rounded linear regression in all 12 five-seed settings (by 0.035 to 0.061).
-On Wine it wins 16 of 18 settings, but by at most 0.005, and on Mammographic Mass it wins 5 of 6 single-seed settings.
-For the MLPs, the ordinal version is better and far more stable on Car without removed values (standard deviation 0.009 against 0.054), but with removed values it wins only 3 of 12 settings on Car (0.011 worse on average) and 14 of 18 on Wine (0.004 better).
+On Car, ordinal logistic regression beats rounded linear regression in all 18 settings (by 0.035 to 0.061), but this is not because it uses the order of the classes: standard logistic regression, which ignores it, does as well.
+Its MAE is lower than that of the ordinal model in 12 of the 18 settings, by 0.003 on average, and its macro-F1 is higher in all 18 (by 0.055 to 0.101); the ordinal model has the higher QWK in all 18 (by 0.027 on average), so it makes fewer large errors.
+On Wine the order does not help either: standard logistic regression has a lower MAE than the ordinal model in 14 of 18 settings, by 0.002 on average, and a higher QWK in 17.
+Rounded linear regression is behind the ordinal model in 15 of 18 settings on Wine, but by at most 0.005, and in 17 of 18 on Mammographic Mass, by 0.008 on average.
+For the MLPs, the ordinal version is better and far more stable on Car without removed values (standard deviation 0.009 against 0.054), but with removed values it wins only 5 of 18 settings on Car (0.012 worse on average) and 14 of 18 on Wine (0.004 better).
 
 \subsection{Effect of the imputer}
 
-On Wine, with five seeds, the three imputers are at most 0.006 apart in MAE at 20\% for the linear models and 0.013 for the MLPs, while the standard deviation over the seeds is 0.004--0.024.
-On Car, mean and kNN imputation are at most 0.013 apart for the linear models, but up to 0.023 for the MLP and 0.067 for the ordinal MLP (0.206 with the mean against 0.139 with kNN at 10\% MCAR); the MLPs also vary much more between seeds (standard deviation up to 0.104).
-With one seed, the imputers are up to 0.026 apart for the linear models and 0.046 for the MLPs (Table~\ref{tab:seed42}), but single runs cannot separate these differences from the noise of the split. \todo{repeat Mammographic Mass with five seeds}
+On Wine, with five seeds, the three imputers are at most 0.007 apart in MAE at 20\% for the linear and logistic models and 0.013 for the MLPs, while the standard deviation over the seeds is 0.004--0.024.
+On Car, the three imputers are at most 0.016 apart for the linear and logistic models, but up to 0.021 for the MLP and 0.070 for the ordinal MLP (0.206 with the mean and MICE against 0.136 with kNN at 10\% MCAR); the MLPs also vary much more between seeds (standard deviation up to 0.104).
+The mean and MICE are almost the same on Car: at most 0.002 apart for the linear and logistic models.
+On Mammographic Mass they are at most 0.007 apart at 20\% and 0.011 at any rate, against a standard deviation over the seeds of 0.011--0.043.
 
-\begin{figure}[htbp]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{fig_rates.pdf}
-\caption{Test MAE against the share of values removed from each of three columns (shared protocol; mean of five seeds, of mean and kNN imputation and of MCAR and MAR; 0\% = no values removed). Wine without duplicate rows. Each panel has its own scale.}
+\includegraphics[width=0.95\textwidth]{fig_rates.pdf}
+\caption{Test MAE against the share of values removed from each of three columns (shared protocol; mean of five seeds, of the three imputers and of MCAR and MAR; 0\% = no values removed). Wine without duplicate rows. Each panel has its own scale. On Mammographic Mass the two logistic regressions coincide, and so do the two MLPs.}
 \label{fig:rates}
-\end{figure}
+\end{figure*}
 
 \subsection{Effect of the missing rate}
 
 The MAE grows with the missing rate, and fastest for the strongest models (Fig.~\ref{fig:rates}).
-On Car, the MLPs go from 0.08--0.11 without removed values to 0.20--0.21 at 20\% and 0.26--0.27 at 40\%, close to ordinal logistic regression (0.224, 0.267 and 0.279): most of their advantage is lost once a few features are missing.
+On Car, the MLPs go from 0.08--0.11 without removed values to 0.20--0.21 at 20\% and 0.27 at 40\%, close to ordinal (0.224, 0.267 and 0.278) and standard logistic regression (0.214, 0.264 and 0.280): most of their advantage is lost once a few features are missing.
 Rounded linear regression goes from 0.290 to 0.334.
-On Wine the MLPs stay the best at every rate (0.507--0.514 at 40\%, against 0.530--0.532), and every classifier moves by less than 0.025.
-MCAR and MAR give similar values.
+On Wine the MLPs stay the best at every rate (0.509--0.515 at 40\%, against 0.528--0.530), and every classifier moves by less than 0.025.
+On Mammographic Mass the logistic models go from 0.176 to 0.203 at 40\%, and the MLP from 0.196 to 0.214.
+MCAR and MAR give similar values, except for the ordinal MLP on Car (0.229 against 0.198).
 In the extended protocol, the MAE of the rounded random forest regressor, averaged over imputers and mechanisms, goes from 0.408 (complete) to 0.425, 0.444 and 0.472 at 10, 20 and 40\% for red wine, and from 0.479 to 0.494, 0.510 and 0.546 for white wine.
-\todo{Mammographic Mass at 10, 20 and 40\%}
 
 \subsection{Macro-F1: the rare classes}
 
 Macro-F1 gives every class the same weight, so it shows what the MAE hides (Table~\ref{tab:f1}).
-On Car it ranks the classifiers as the MAE does without removed values, but it falls faster: the ordinal MLP goes from 0.808 to 0.440, and the MLP from 0.770 to 0.511, at 40\%, where ordinal logistic regression has 0.448.
+On Car it ranks the classifiers as the MAE does without removed values, but it falls faster: at 40\% the ordinal MLP goes from 0.808 to 0.429 and the MLP from 0.770 to 0.480, below standard logistic regression (0.529).
 On Wine it stays between 0.21 and 0.23 for every classifier and rate, although the MAE is only about 0.5: with seven classes and 76.6\% of the wines in two of them, a model that predicts mostly the middle scores has a low MAE but does poorly on the rare classes.
 There, neither the imputer nor the missing rate matters much compared with the class imbalance.
+On Mammographic Mass, with two classes of similar size, macro-F1 (0.78--0.82) follows the accuracy and adds nothing new.
 
 \begin{table}[htbp]
 \centering
-\caption{Test macro-F1 (higher is better) against the share of values removed from each of three columns: shared protocol, mean of five seeds and of MCAR and MAR. Car: mean of mean and kNN imputation; Wine: of mean, kNN and MICE, without duplicate rows. Bold: best in each column.}
+\caption{Test macro-F1 (higher is better) against the share of values removed from each of three columns: shared protocol, mean of five seeds and of MCAR and MAR. Mean of the three imputers; Wine without duplicate rows. Bold: best in each column.}
 \label{tab:f1}
 \small
 \setlength{\tabcolsep}{1.9pt}
@@ -281,20 +292,26 @@ There, neither the imputer nor the missing rate matters much compared with the c
 Classifier & 0\% & 10\% & 20\% & 40\% & 0\% & 10\% & 20\% & 40\% \\
 \midrule
 Linear (rounded) & .376 & .377 & .369 & .347 & .213 & .211 & .210 & .208 \\
-Ordinal LR & .575 & .543 & .490 & .448 & .211 & .210 & .209 & .207 \\
-MLP & .770 & \best{.741} & \best{.633} & \best{.511} & \best{.234} & \best{.230} & \best{.226} & .218 \\
-Ordinal MLP & \best{.808} & .674 & .562 & .440 & .229 & .228 & \best{.226} & \best{.224} \\
+Logistic regr. & .654 & .611 & .560 & \best{.529} & .218 & .215 & .214 & .211 \\
+Ordinal LR & .575 & .543 & .490 & .451 & .211 & .210 & .209 & .207 \\
+MLP & .770 & \best{.737} & \best{.634} & .480 & \best{.234} & \best{.230} & \best{.226} & .218 \\
+Ordinal MLP & \best{.808} & .660 & .557 & .429 & .229 & .228 & \best{.226} & \best{.224} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Imputation error and classification error (Wine)}
+\subsection{Imputation error and classification error}
+\label{sec:imperr}
 
 In the shared protocol, kNN and MICE reduce the imputation error on Wine by about 40\% compared with the mean (NRMSE 0.61 against 1.01; the mean reaches 1.04 under MAR, where the removed values are not a random sample of the column).
 Yet, as seen above, the imputers change the MAE by at most 0.013.
-\todo{imputation error for Car and Mammographic Mass}
+On Car no imputer beats the mean: the NRMSE is 0.99 for the mean and for MICE, and 1.14 for kNN, which adds the noise of a few neighbours (averages over rates and mechanisms).
+On Mammographic Mass, MICE has the lowest error in 25 of the 30 combinations of seed, mechanism and rate.
+The averages (1.13 for the mean, 1.03 for kNN and 0.96 for MICE) are inflated by the BI-RADS value of 55: with seed 123 it falls in the test part, and when it is one of the removed cells (two of the 30 combinations) the NRMSE is 3.2--4.6 for every imputer.
+Without these two combinations the averages are 0.93, 0.82 and 0.76.
+As on Wine, the better reconstruction does not show in the MAE.
 
-The extended protocol gives the same picture with more imputers (Fig.~\ref{fig:wine}).
+The extended protocol gives the same picture on Wine with more imputers (Fig.~\ref{fig:wine}).
 Under MCAR, MICE with trees has the lowest imputation error (NRMSE 0.67 red, 0.72 white), followed by linear MICE (0.76, 0.78) and kNN (0.80, 0.83), while mean and median stay at about 1.
 Under MAR the mean and the median are biased: their NRMSE exceeds 1 (up to 1.06 on red wine).
 Yet at 20\% the MAE of the rounded random forest spans only 0.436--0.454 under MCAR and 0.440--0.448 under MAR on red wine (white: 0.513--0.516 and 0.500--0.509), less than the fold-to-fold standard deviation (0.018--0.033 red, 0.011--0.022 white).
@@ -345,7 +362,7 @@ HGB, native NaN & .452 & .495 & .508 & .550 \\
 
 With 5-fold cross-validation on the complete data, a random forest classifier reaches an MAE of 0.335 on red wine when the duplicates are kept, against 0.430 when they are removed (white: 0.352 against 0.494).
 Copies of the same wine end up in both the training and the test folds, so part of the apparent accuracy is memorisation.
-Our Wine runs therefore remove the duplicates; the single-seed Wine results of the group notebook (Table~\ref{tab:seed42}) still include them.
+All the Wine results in this report therefore come from runs without the duplicates.
 
 % =====================================================================================
 \section{Discussion}
@@ -356,17 +373,18 @@ Second, a classifier only needs the information that survives in the other featu
 The MLPs are the exception: on Car they reach a low error by learning combinations of feature levels, so a missing level hurts them more than it does a linear model that only adds up the features.
 
 \textbf{Why no imputer can reconstruct Car.}
-Because the features of Car are independent, the other columns say nothing about a missing one, and no imputer can be expected to beat the column mean in squared error.
-MICE therefore ends up predicting almost the mean, which is why the two give the same MAE in most rows of Table~\ref{tab:seed42}.
-kNN has a lower MAE than the mean in 8 of the 12 five-seed settings of the MLPs, but this cannot come from more accurate values, and the differences are smaller than the standard deviation over the seeds; we do not read them as an advantage of kNN.
+Because the features of Car are independent, the other columns say nothing about a missing one, and no imputer can be expected to beat the column mean in squared error; the measured NRMSE confirms it.
+MICE therefore ends up predicting almost the mean, which is why the two give almost the same MAE for the linear and logistic models.
+kNN has a lower MAE than the mean in 8 of the 12 settings of the MLPs, but its values are less accurate, and the differences are smaller than the standard deviation over the seeds; we do not read them as an advantage of kNN.
 
 \textbf{Ordinal models.}
-Using the order of the classes matters where the classifier would otherwise ignore it: on Car the ordinal logistic regression gains about 0.05 in MAE over rounded linear regression, while on Wine, with 11 continuous features, a rounded linear score is already a reasonable ordinal model, and Mammographic Mass has only two classes.
+On Car, ordinal logistic regression gains about 0.05 in MAE over rounded linear regression, but so does standard logistic regression: what helps is a classifier with flexible class boundaries, and the order of the classes only reduces the large errors (higher QWK), at the cost of the rare classes (lower macro-F1).
+On Wine, with 11 continuous features, a rounded linear score is already a reasonable ordinal model, and standard logistic regression does slightly better; Mammographic Mass has only two classes.
 For the MLPs, the cumulative outputs mainly made training more stable, which matters less once missing values add their own noise.
 
 \textbf{Limitations.}
-The results do not all come from the same runs: Mammographic Mass and the three-dataset comparison have one seed, Car has five seeds without MICE, and Wine has five seeds with all imputers; the two Wine protocols also differ (split versus cross-validation, rate per column versus per table).
-The nominal codes of Mammographic Mass (shape, margin) are imputed as numbers, so the mean can produce a shape that does not exist.
+The two Wine protocols differ (split versus cross-validation, rate per column versus per table).
+The nominal codes of Mammographic Mass (shape, margin) are imputed as numbers, so the mean can produce a shape that does not exist, and one wrong BI-RADS value was left in the data.
 Mammographic Mass has only two classes, so it tests imputation more than ordinal classification.
 The MLPs use fixed hyperparameters, and their results on Car vary a lot between seeds.
 Only three columns lose values, so even at 40\% most of each row is observed; MNAR was not studied.
@@ -375,12 +393,12 @@ Only three columns lose values, so even at 40\% most of each row is observed; MN
 \section{Conclusion}
 
 Across three datasets with different feature types, the choice of classifier mattered more than the choice of imputer.
-The MLPs gained most from complete data (on Car, MAE 0.083 for the ordinal MLP against 0.224 for ordinal logistic regression) but also lost most when values went missing, ending close to the linear ordinal model at 40\%.
-On Wine, kNN and MICE reconstructed the removed values much better than the mean, but the classifiers gained little from it: the imputers changed the MAE by at most 0.013 at 20\%, within the variation between random splits.
-Using the order of the classes helped clearly only the linear model on Car.
+The MLPs were the best on Car and Wine, and logistic regression was slightly better on the small Mammographic Mass.
+The MLPs gained most from complete data (on Car, MAE 0.083 for the ordinal MLP against 0.224 for ordinal logistic regression) but also lost most when values went missing, ending close to the logistic models at 40\%.
+On Wine and Mammographic Mass, kNN and MICE reconstructed the removed values better than the mean (much better on Wine), but the classifiers gained little from it: the imputers changed the MAE by at most 0.013 at 20\%, within the variation between random splits.
+Using the order of the classes brought no clear gain in MAE: standard logistic regression did as well as the ordinal one on the three datasets.
 Mean imputation is a reasonable default for simple models when a moderate share of values is missing; on Car, where the features are independent, no imputer can recover the missing values; and MICE is worth its cost when the imputed values themselves are used.
 Future work: Mammographic Mass with only its own missing values, MNAR mechanisms, missing values in every column, and the denoising autoencoder.
-\todo{update the conclusion with the Car and Mammographic Mass results still missing}
 
 % =====================================================================================
 \small
@@ -389,10 +407,10 @@ Future work: Mammographic Mass with only its own missing values, MNAR mechanisms
 
 \normalsize
 \section*{Author Contributions (CRediT)}
-\todo{agree on the roles and the percentages; the three percentages must add up to 100\%; if there is no consensus, include each member's own assessment}
+\noindent Maria Pereira Teixeira: Conceptualization, Methodology, Software, Formal analysis, Visualization, Writing -- original draft -- 33.(3)\%\\
+Davide Di Blasio: Software, Investigation, Visualization, Writing -- review \& editing -- 33.(3)\%\\
+Maria Covelo Peixoto: Software, Investigation, Data curation, Writing -- review \& editing -- 33.(3)\%
 
-\noindent Maria Pereira Teixeira: Conceptualization, Methodology, Software, Formal analysis, Visualization, Writing -- original draft -- \todo{XX}\%\\
-Davide Di Blasio: Software, Investigation, Visualization, Writing -- review \& editing -- \todo{XX}\%\\
-Maria Covelo Peixoto: Software, Investigation, Data curation, Writing -- review \& editing -- \todo{XX}\%
+\noindent Equal overall effort: 33.(3)\% each, adding up to 100\%.
 
 \end{document}
