@@ -106,7 +106,7 @@ Many rows are exact copies, 240 red (15.0\%) and 937 white (19.1\%); if they are
 Some features are easy to predict from the others (density: $R^2=0.83$ for red and 0.96 for white with linear regression), others are not (sulphates: 0.29 and 0.08), so a model-based imputer should help on some columns only.
 
 \textbf{Car Evaluation}~\cite{uci_car}: 1728 cars described by six categorical features with ordered levels (buying price, maintenance cost, doors, persons, luggage boot, safety) and four ordered classes (\emph{unacc}, \emph{acc}, \emph{good}, \emph{vgood}).
-Each feature is encoded by the rank of its level (e.g.\ doors $2,3,4,5\text{more}\mapsto0,\dots,3$), nothing is missing.
+Each feature is encoded by the rank of its level (e.g.\ doors $2,3,4,5\text{more}\mapsto0,\dots,3$), and nothing is missing.
 The 1728 rows are all the possible combinations of the levels ($4\cdot4\cdot4\cdot3\cdot3\cdot3$), so the features are independent of each other and none can be predicted from the others.
 
 \textbf{Mammographic Mass}~\cite{uci_mammo}: 961 breast masses described by five features (BI-RADS assessment, age, shape, margin and density) and a binary target, the severity (benign or malignant).
@@ -371,12 +371,12 @@ All the Wine results in this report therefore come from runs without the duplica
 % =====================================================================================
 \section{Discussion}
 
-\textbf{Why the imputer matters little for the linear models? }
+\textbf{Why does the imputer matter little for the linear models?}
 First, the amount of missing data is modest: at 20\% per column, only 5.5-12\% of all feature cells are removed, and the most predictive wine features (alcohol, volatile acidity) are not always among the three columns.
 Second, a classifier only needs the information that survives in the other features; when the removed value can be predicted from them, the classifier can use that information directly, whether or not the imputer reconstructs the value.
 The MLPs are the exception: on Car they reach a low error by learning combinations of feature levels, so a missing level hurts them more than it does a linear model that only adds up the features.
 
-\textbf{Why no imputer can reconstruct Car?}
+\textbf{Why can no imputer reconstruct Car?}
 Because the features of Car are independent, the other columns say nothing about a missing one, and no imputer can be expected to beat the column mean in squared error; the measured NRMSE confirms it.
 MICE therefore ends up predicting almost the mean, which is why the two give almost the same MAE for the linear and logistic models.
 kNN has a lower MAE than the mean in 8 of the 12 settings of the MLPs, but its values are less accurate, and the differences are smaller than the standard deviation over the seeds; we do not read them as an advantage of kNN.
